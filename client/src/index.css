@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-yellow: #f7d716;
+  --color-brand-black: #1a1a1a;
+  --color-brand-red: #c81e1e;
+  --color-brand-navy: #1b2a4a;
+  --color-brand-cream: #faf8f2;
+
+  --font-tajawal: "Tajawal", "Cairo", sans-serif;
+  --font-cairo: "Cairo", "Tajawal", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-tajawal);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-black);
+}
+
+* {
+  scrollbar-color: var(--color-brand-navy) var(--color-brand-cream);
+}
