@@ -8,7 +8,10 @@ export interface Listing {
   serviceType: ServiceType;
   title: string;
   images: string[];
+  city: string;
   location: string;
+  // Only present on admin-authenticated responses — public endpoints omit it.
+  deedNumber?: string;
   price: number;
   propertyType: PropertyType;
   rooms: number | null;

@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const SAUDI_CITIES = require('../constants/saudiCities');
 
 const listingSchema = new mongoose.Schema(
   {
@@ -17,10 +18,22 @@ const listingSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    city: {
+      type: String,
+      enum: SAUDI_CITIES,
+      required: true,
+    },
     location: {
       type: String,
       required: true,
       trim: true,
+    },
+    deedNumber: {
+      // رقم وثيقة ملكية العقار (الصك) — admin-only, never shown on public pages.
+      type: String,
+      required: true,
+      trim: true,
+      match: [/^\d{10,20}$/, 'رقم الصك يجب أن يتكون من 10 إلى 20 رقمًا'],
     },
     price: {
       type: Number,

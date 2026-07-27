@@ -4,19 +4,20 @@ const uploadFilesToCloudinary = require('../utils/uploadToCloudinary');
 const MIN_YEARLY_RENT = 4000;
 
 // Public: only approved listings, optionally filtered by serviceType
+// deedNumber is intentionally excluded — it's ownership/ID document info, admin-only.
 async function getPublicListings(req, res) {
   const { serviceType } = req.query;
   const filter = { status: 'approved' };
   if (serviceType === 'sale' || serviceType === 'rent') {
     filter.serviceType = serviceType;
   }
-  const listings = await Listing.find(filter).sort({ createdAt: -1 });
+  const listings = await Listing.find(filter).select('-deedNumber').sort({ createdAt: -1 });
   res.json(listings);
 }
 
 // Public: single approved listing detail
 async function getPublicListingById(req, res) {
-  const listing = await Listing.findOne({ _id: req.params.id, status: 'approved' });
+  const listing = await Listing.findOne({ _id: req.params.id, status: 'approved' }).select('-deedNumber');
   if (!listing) {
     return res.status(404).json({ message: 'العقار غير موجود' });
   }
@@ -28,7 +29,9 @@ async function createListing(req, res) {
   const {
     serviceType,
     title,
+    city,
     location,
+    deedNumber,
     price,
     propertyType,
     rooms,
@@ -38,8 +41,22 @@ async function createListing(req, res) {
     ownerPhone,
   } = req.body;
 
-  if (!serviceType || !location || !price || !propertyType || !description || !ownerName || !ownerPhone) {
+  if (
+    !serviceType ||
+    !city ||
+    !location ||
+    !deedNumber ||
+    !price ||
+    !propertyType ||
+    !description ||
+    !ownerName ||
+    !ownerPhone
+  ) {
     return res.status(400).json({ message: 'الرجاء تعبئة جميع الحقول المطلوبة' });
+  }
+
+  if (!/^\d{10,20}$/.test(deedNumber)) {
+    return res.status(400).json({ message: 'رقم الصك يجب أن يتكون من 10 إلى 20 رقمًا' });
   }
 
   if (serviceType === 'rent' && Number(price) < MIN_YEARLY_RENT) {
@@ -54,7 +71,9 @@ async function createListing(req, res) {
     serviceType,
     title: title && title.trim() ? title.trim() : `${propertyType} في ${location}`,
     images,
+    city,
     location,
+    deedNumber,
     price: Number(price),
     propertyType,
     rooms: rooms ? Number(rooms) : null,
@@ -88,9 +107,15 @@ async function updateListing(req, res) {
   const listing = await Listing.findById(req.params.id);
   if (!listing) return res.status(404).json({ message: 'العقار غير موجود' });
 
+  if (req.body.deedNumber && !/^\d{10,20}$/.test(req.body.deedNumber)) {
+    return res.status(400).json({ message: 'رقم الصك يجب أن يتكون من 10 إلى 20 رقمًا' });
+  }
+
   const editableFields = [
     'title',
+    'city',
     'location',
+    'deedNumber',
     'price',
     'propertyType',
     'rooms',

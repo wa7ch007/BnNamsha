@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import api from '../api/client';
 import type { Listing, PropertyType } from '../types/listing';
+import { SAUDI_CITIES } from '../constants/saudiCities';
 
 const PROPERTY_TYPES: PropertyType[] = ['شقة', 'فيلا', 'أرض', 'محل'];
+const DEED_NUMBER_PATTERN = /^\d{10,20}$/;
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'قيد المراجعة',
@@ -23,7 +25,9 @@ export default function AdminListingModal({ listing, onClose, onUpdated, onDelet
   const [error, setError] = useState<string | null>(null);
 
   const [title, setTitle] = useState(listing.title);
+  const [city, setCity] = useState(listing.city);
   const [location, setLocation] = useState(listing.location);
+  const [deedNumber, setDeedNumber] = useState(listing.deedNumber ?? '');
   const [price, setPrice] = useState(String(listing.price));
   const [propertyType, setPropertyType] = useState(listing.propertyType);
   const [rooms, setRooms] = useState(listing.rooms ? String(listing.rooms) : '');
@@ -46,12 +50,18 @@ export default function AdminListingModal({ listing, onClose, onUpdated, onDelet
   }
 
   async function saveEdits() {
+    if (deedNumber && !DEED_NUMBER_PATTERN.test(deedNumber)) {
+      setError('رقم الصك يجب أن يتكون من 10 إلى 20 رقمًا.');
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
       const { data } = await api.patch<Listing>(`/admin/listings/${listing._id}`, {
         title,
+        city,
         location,
+        deedNumber,
         price,
         propertyType,
         rooms,
@@ -108,7 +118,9 @@ export default function AdminListingModal({ listing, onClose, onUpdated, onDelet
         {!editMode ? (
           <div className="space-y-3">
             <h2 className="font-cairo font-extrabold text-xl">{listing.title}</h2>
-            <p className="text-brand-black/60">{listing.location}</p>
+            <p className="text-brand-black/60">
+              {listing.city} — {listing.location}
+            </p>
             <p className="font-bold text-brand-navy">
               {new Intl.NumberFormat('ar-SA').format(listing.price)} ريال
               {listing.serviceType === 'rent' ? ' / سنويًا' : ''}
@@ -129,6 +141,9 @@ export default function AdminListingModal({ listing, onClose, onUpdated, onDelet
               <p dir="ltr" className="text-right">
                 {listing.ownerPhone}
               </p>
+              <p>
+                رقم الصك: <span dir="ltr">{listing.deedNumber ?? '—'}</span>
+              </p>
             </div>
           </div>
         ) : (
@@ -139,11 +154,30 @@ export default function AdminListingModal({ listing, onClose, onUpdated, onDelet
               className="w-full border border-black/15 rounded-lg px-3 py-2"
               placeholder="العنوان"
             />
+            <select
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="w-full border border-black/15 rounded-lg px-3 py-2 bg-white"
+            >
+              {SAUDI_CITIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
             <input
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               className="w-full border border-black/15 rounded-lg px-3 py-2"
               placeholder="الموقع"
+            />
+            <input
+              value={deedNumber}
+              onChange={(e) => setDeedNumber(e.target.value.replace(/[^\d]/g, ''))}
+              maxLength={20}
+              dir="ltr"
+              className="w-full border border-black/15 rounded-lg px-3 py-2 text-right"
+              placeholder="رقم وثيقة ملكية العقار (الصك)"
             />
             <div className="grid grid-cols-2 gap-3">
               <input

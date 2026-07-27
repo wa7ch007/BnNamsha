@@ -2,12 +2,14 @@ import { useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { isAxiosError } from 'axios';
 import api from '../api/client';
 import LocationPicker from '../components/LocationPicker';
+import { SAUDI_CITIES } from '../constants/saudiCities';
 import { buildWhatsAppLink, ownerSubmissionMessage } from '../utils/whatsapp';
 
 const MAX_IMAGES = 10;
 const MIN_IMAGES = 5;
 const MIN_YEARLY_RENT = 4000;
 const PROPERTY_TYPES = ['شقة', 'فيلا', 'أرض', 'محل'];
+const DEED_NUMBER_PATTERN = /^\d{10,20}$/;
 
 interface ImageFile {
   file: File;
@@ -17,7 +19,9 @@ interface ImageFile {
 export default function ListProperty() {
   const [serviceType, setServiceType] = useState<'sale' | 'rent'>('sale');
   const [images, setImages] = useState<ImageFile[]>([]);
+  const [city, setCity] = useState('');
   const [location, setLocation] = useState('');
+  const [deedNumber, setDeedNumber] = useState('');
   const [price, setPrice] = useState('');
   const [propertyType, setPropertyType] = useState('');
   const [rooms, setRooms] = useState('');
@@ -67,8 +71,12 @@ export default function ListProperty() {
       setError(`الرجاء إضافة ${MIN_IMAGES} صور على الأقل (بحد أقصى ${MAX_IMAGES}).`);
       return;
     }
-    if (!location || !price || !propertyType || !description || !ownerName || !ownerPhone) {
+    if (!city || !location || !deedNumber || !price || !propertyType || !description || !ownerName || !ownerPhone) {
       setError('الرجاء تعبئة جميع الحقول المطلوبة.');
+      return;
+    }
+    if (!DEED_NUMBER_PATTERN.test(deedNumber)) {
+      setError('رقم وثيقة ملكية العقار (الصك) يجب أن يتكون من 10 إلى 20 رقمًا فقط.');
       return;
     }
     if (serviceType === 'rent' && Number(price) < MIN_YEARLY_RENT) {
@@ -86,7 +94,9 @@ export default function ListProperty() {
     try {
       const formData = new FormData();
       formData.append('serviceType', serviceType);
+      formData.append('city', city);
       formData.append('location', location);
+      formData.append('deedNumber', deedNumber);
       formData.append('price', price);
       formData.append('propertyType', propertyType);
       if (showsRooms && rooms) formData.append('rooms', rooms);
@@ -228,8 +238,39 @@ export default function ListProperty() {
         </div>
 
         <div>
+          <label className="block font-bold mb-2">المدينة</label>
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="w-full border border-black/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-yellow bg-white"
+          >
+            <option value="" disabled>
+              اختر المدينة
+            </option>
+            {SAUDI_CITIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
           <label className="block font-bold mb-2">الموقع</label>
           <LocationPicker value={location} onChange={setLocation} />
+        </div>
+
+        <div>
+          <label className="block font-bold mb-2">رقم وثيقة ملكية العقار</label>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={deedNumber}
+            onChange={(e) => setDeedNumber(e.target.value.replace(/[^\d]/g, ''))}
+            placeholder="أدخل رقم الصك من 10 الى 20 رقما"
+            maxLength={20}
+            className="w-full border border-black/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+          />
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">

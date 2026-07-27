@@ -45,6 +45,8 @@ const SALE_LISTINGS = [
     price: 850000,
     propertyType: 'فيلا',
     rooms: 6,
+    city: 'خميس مشيط',
+    deedNumber: '1023456789',
     description:
       'فيلا حديثة التصميم بمساحة واسعة تتكون من دورين وملحق مستقل، تشطيبات فاخرة، مدخلين (رجال ونساء)، مطبخ راكب، وموقف سيارات مسقوف. تقع في موقع مميز قريب من الخدمات والمدارس.',
     imageCount: 7,
@@ -58,6 +60,8 @@ const SALE_LISTINGS = [
     propertyType: 'شقة',
     rooms: 3,
     furnished: 'غير مفروش',
+    city: 'خميس مشيط',
+    deedNumber: '1023456790',
     description:
       'شقة بتصميم عصري في الدور الثاني، غرفتين نوم وصالة وغرفة معيشة، مطبخ مجهز، مصعد، وموقف خاص. مناسبة للعائلات الصغيرة وقريبة من المسجد والأسواق.',
     imageCount: 6,
@@ -74,6 +78,8 @@ const RENT_LISTINGS = [
     propertyType: 'شقة',
     rooms: 3,
     furnished: 'مفروش',
+    city: 'خميس مشيط',
+    deedNumber: '1023456791',
     description:
       'شقة نظيفة ومؤثثة جزئيًا للإيجار السنوي، تتكون من ثلاث غرف وصالة ومطبخ وحمامين، تكييف مركزي، وموقع هادئ قريب من الطرق الرئيسية.',
     imageCount: 5,
@@ -86,6 +92,8 @@ const RENT_LISTINGS = [
     price: 45000,
     propertyType: 'محل',
     rooms: null,
+    city: 'خميس مشيط',
+    deedNumber: '1023456792',
     description:
       'محل تجاري بواجهة زجاجية على شارع تجاري رئيسي، مساحة مناسبة لعدة أنشطة تجارية، مع مستودع صغير وحمام داخلي. إطلالة مباشرة على الشارع مع إقبال مشاة عالٍ.',
     imageCount: 5,
@@ -105,7 +113,9 @@ async function run() {
       serviceType: item.serviceType,
       title: item.title,
       images,
+      city: item.city,
       location: item.location,
+      deedNumber: item.deedNumber,
       price: item.price,
       propertyType: item.propertyType,
       rooms: item.rooms,
