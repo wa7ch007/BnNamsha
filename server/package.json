@@ -1,7 +1,7 @@
 {
-  "name": "bin-nemshah-server",
+  "name": "miftah-server",
   "version": "1.0.0",
-  "description": "Backend for Bin Nemshah Real Estate",
+  "description": "Backend for Miftah Real Estate",
   "main": "src/index.js",
   "type": "commonjs",
   "scripts": {

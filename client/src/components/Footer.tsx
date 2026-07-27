@@ -4,11 +4,11 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 gap-8 md:grid-cols-3">
         <div>
           <h3 className="font-cairo font-extrabold text-xl mb-2">
-            عقارات <span className="text-brand-yellow">بن نمشة</span>
+            <span className="text-brand-yellow">مفتاح</span> للعقارات
           </h3>
           <p className="text-sm text-white/80 leading-relaxed">
-            وكالة عقارية موثوقة في خميس مشيط، متخصصة في بيع وإيجار العقارات
-            بمختلف أنواعها.
+            منصة عقارية موثوقة في المملكة العربية السعودية، متخصصة في بيع وإيجار
+            العقارات بمختلف أنواعها.
           </p>
         </div>
 
@@ -36,13 +36,13 @@ export default function Footer() {
         <div>
           <h4 className="font-bold mb-2 text-brand-yellow">تواصل معنا</h4>
           <p className="text-sm text-white/80 mb-1 text-end" dir="ltr">
-            +966 55 130 0626
+            +966 50 000 0000
           </p>
-          <p className="text-sm text-white/80">خميس مشيط، المملكة العربية السعودية</p>
+          <p className="text-sm text-white/80">المملكة العربية السعودية</p>
         </div>
       </div>
       <div className="border-t border-white/10 text-center text-xs text-white/60 py-4">
-        © {new Date().getFullYear()} عقارات بن نمشة. جميع الحقوق محفوظة.
+        © {new Date().getFullYear()} مفتاح للعقارات. جميع الحقوق محفوظة.
       </div>
     </footer>
   );

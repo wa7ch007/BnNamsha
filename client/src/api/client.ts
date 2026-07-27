@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // In local dev this stays '/api' and goes through Vite's proxy (vite.config.ts).
 // In production, set VITE_API_URL to the deployed backend's URL, e.g.
-// https://bin-nemshah-server.vercel.app/api
+// https://your-server-project.vercel.app/api
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
 });

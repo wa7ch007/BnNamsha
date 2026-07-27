@@ -26,10 +26,10 @@ export default function Home() {
       <section className="bg-brand-yellow">
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
           <h1 className="font-cairo font-extrabold text-3xl md:text-5xl text-brand-black mb-4">
-            عقارات <span className="text-brand-red">بن نمشة</span>
+            <span className="text-brand-red">مفتاح</span> للعقارات
           </h1>
           <p className="text-brand-black/80 text-lg md:text-xl max-w-2xl mx-auto mb-8 font-medium">
-            وجهتك الموثوقة لبيع وإيجار العقارات في خميس مشيط — شقق، فلل، أراضٍ، ومحلات تجارية.
+            وجهتك الموثوقة لبيع وإيجار العقارات في جميع أنحاء المملكة — شقق، فلل، أراضٍ، ومحلات تجارية.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -64,8 +64,8 @@ export default function Home() {
           <p className="text-brand-black/70">عقار متاح حاليًا للبيع والإيجار</p>
         </div>
         <div className="bg-white rounded-2xl p-6 border border-black/5 shadow-sm">
-          <div className="text-brand-red font-cairo font-extrabold text-3xl mb-2">خميس مشيط</div>
-          <p className="text-brand-black/70">نخدم أفضل الأحياء في المدينة</p>
+          <div className="text-brand-red font-cairo font-extrabold text-3xl mb-2">السعودية</div>
+          <p className="text-brand-black/70">نخدم أفضل المدن والأحياء في المملكة</p>
         </div>
         <div className="bg-white rounded-2xl p-6 border border-black/5 shadow-sm">
           <div className="text-brand-red font-cairo font-extrabold text-3xl mb-2">تواصل مباشر</div>

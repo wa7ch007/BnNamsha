@@ -23,7 +23,7 @@ function makePlaceholderSvg(label, index, seedKey) {
   <rect width="800" height="600" fill="${bg}" />
   <text x="400" y="280" font-family="Tajawal, Cairo, Arial, sans-serif" font-size="34" font-weight="700" fill="${fg}" text-anchor="middle">${label}</text>
   <text x="400" y="330" font-family="Tajawal, Cairo, Arial, sans-serif" font-size="22" fill="${fg}" text-anchor="middle">صورة توضيحية ${index + 1}</text>
-  <text x="400" y="560" font-family="Tajawal, Cairo, Arial, sans-serif" font-size="16" fill="${fg}" opacity="0.75" text-anchor="middle">عقارات بن نمشة — ${seedKey}</text>
+  <text x="400" y="560" font-family="Tajawal, Cairo, Arial, sans-serif" font-size="16" fill="${fg}" opacity="0.75" text-anchor="middle">مفتاح للعقارات — ${seedKey}</text>
 </svg>`;
 }
 
@@ -111,15 +111,15 @@ async function run() {
       rooms: item.rooms,
       furnished: item.furnished ?? null,
       description: item.description,
-      ownerName: 'إدارة عقارات بن نمشة',
-      ownerPhone: '0551300626',
+      ownerName: 'إدارة مفتاح للعقارات',
+      ownerPhone: '0500000000',
       status: 'approved',
     });
   }
   console.log(`Seeded ${all.length} placeholder listings.`);
 
   await Admin.deleteMany({});
-  const email = 'admin@binnemshah.sa';
+  const email = 'admin@miftah.sa';
   const password = crypto.randomBytes(6).toString('base64url');
   const passwordHash = await bcrypt.hash(password, 10);
   await Admin.create({ email, passwordHash });

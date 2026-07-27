@@ -1,4 +1,5 @@
-const WHATSAPP_NUMBER = '966551300626';
+// TODO: replace with your own WhatsApp Business number (was the previous agency's — do not reuse it).
+const WHATSAPP_NUMBER = '966500000000';
 
 export function buildWhatsAppLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -20,7 +21,7 @@ export function ownerSubmissionMessage(details: {
   const serviceLabel = details.serviceType === 'sale' ? 'للبيع' : 'للإيجار';
   const priceLabel = details.serviceType === 'rent' ? `${details.price} ريال / سنويًا` : `${details.price} ريال`;
   const lines = [
-    'طلب إدراج عقار جديد - عقارات بن نمشة',
+    'طلب إدراج عقار جديد - مفتاح للعقارات',
     `نوع الخدمة: ${serviceLabel}`,
     `نوع العقار: ${details.propertyType}`,
   ];

@@ -11,7 +11,7 @@ export default function Navbar() {
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2">
           <span className="font-cairo font-extrabold text-xl md:text-2xl text-brand-black">
-            عقارات <span className="text-brand-red">بن نمشة</span>
+            <span className="text-brand-red">مفتاح</span> للعقارات
           </span>
         </Link>
 

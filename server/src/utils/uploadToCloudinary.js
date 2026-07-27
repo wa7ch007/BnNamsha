@@ -3,7 +3,7 @@ const cloudinary = require('../config/cloudinary');
 function uploadBuffer(buffer) {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder: 'bin-nemshah-listings' },
+      { folder: 'miftah-listings' },
       (err, result) => {
         if (err) return reject(err);
         resolve(result.secure_url);
