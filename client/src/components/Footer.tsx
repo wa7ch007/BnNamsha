@@ -36,7 +36,7 @@ export default function Footer() {
         <div>
           <h4 className="font-bold mb-2 text-brand-yellow">تواصل معنا</h4>
           <p className="text-sm text-white/80 mb-1 text-end" dir="ltr">
-            +966 50 000 0000
+            +966 55 130 0626
           </p>
           <p className="text-sm text-white/80">المملكة العربية السعودية</p>
         </div>

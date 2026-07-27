@@ -1,5 +1,4 @@
-// TODO: replace with your own WhatsApp Business number (was the previous agency's — do not reuse it).
-const WHATSAPP_NUMBER = '966500000000';
+const WHATSAPP_NUMBER = '966551300626';
 
 export function buildWhatsAppLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
